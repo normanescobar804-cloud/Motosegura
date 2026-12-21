@@ -358,3 +358,83 @@ button:active:not(:disabled) { transform: translateY(1px); }
 
 ::selection { background: rgba(249,115,22,.18); color: #7c2d12; }
 html.dark ::selection { background: rgba(249,115,22,.32); color: #ffedd5; }
+
+
+/* MotoSegura · renovación visual del panel principal */
+:root {
+  --moto-navy: #101b33;
+  --moto-orange: #f97316;
+  --moto-line: #e2e8f0;
+}
+.moto-sidebar {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border-right-color: #dce3ed;
+}
+.moto-sidebar > div:first-child { padding: 1.35rem; }
+.moto-sidebar .moto-profile-card {
+  border-radius: 1.1rem;
+  border-color: #dbe4ef;
+  background: linear-gradient(145deg, #f8fafc, #eef3f9);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .045);
+}
+.moto-sidebar nav button {
+  min-height: 44px;
+  border-radius: .85rem;
+  transition: background .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.moto-sidebar nav button[class*="bg-slate-900"] {
+  background: linear-gradient(110deg, #14213d, #263b60);
+  box-shadow: 0 7px 16px rgba(16, 27, 51, .18);
+}
+.moto-sidebar nav button:hover { transform: translateX(2px); }
+.moto-topbar {
+  background: rgba(255,255,255,.94);
+  border-bottom-color: #e1e7ef;
+  box-shadow: 0 5px 22px rgba(15,23,42,.045);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+.moto-topbar h1 { letter-spacing: -.025em; }
+main {
+  width: min(100%, 1500px);
+}
+main > * { min-width: 0; }
+main [class*="rounded-xl"][class*="border"],
+main [class*="rounded-2xl"][class*="border"] {
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+main [class*="rounded-xl"][class*="border"]:hover,
+main [class*="rounded-2xl"][class*="border"]:hover {
+  border-color: #cbd5e1;
+}
+@media (min-width: 1024px) {
+  .moto-sidebar { box-shadow: 8px 0 28px rgba(15,23,42,.035); }
+  .moto-topbar { padding-top: .9rem; padding-bottom: .9rem; }
+}
+@media (max-width: 1023px) {
+  .moto-sidebar {
+    box-shadow: 18px 0 48px rgba(15,23,42,.2);
+  }
+  .moto-sidebar > div:last-child {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 640px) {
+  main { padding-left: .85rem; padding-right: .85rem; }
+  .moto-topbar { min-height: 62px; }
+  .moto-topbar button { border-radius: .8rem; }
+}
+html.dark .moto-sidebar {
+  background: linear-gradient(180deg, #111a2c, #0c1424);
+  border-right-color: #26354d;
+}
+html.dark .moto-sidebar .moto-profile-card {
+  background: linear-gradient(145deg, #17243a, #111b2d);
+  border-color: #2a3a54;
+}
+html.dark .moto-topbar {
+  background: rgba(17,26,44,.94);
+  border-bottom-color: #26354d;
+}
+html.dark .moto-sidebar nav button[class*="bg-slate-900"] {
+  background: linear-gradient(110deg, #263b60, #344d75);
+}
