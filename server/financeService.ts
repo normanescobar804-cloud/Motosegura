@@ -915,6 +915,18 @@ export async function reviewTopupTransaction(
       : defaultWalletDoc(topup.uid, currency, nowVal);
 
     const exactAmount = roundMoney(Number(topup.amount));
+    if (
+      !Number.isFinite(exactAmount) ||
+      exactAmount < MIN_TOPUP_AMOUNT_NIO ||
+      exactAmount > MAX_TOPUP_AMOUNT_NIO
+    ) {
+      throw new FinanceHttpError(
+        409,
+        'INVALID_STORED_TOPUP_AMOUNT',
+        'El monto guardado de esta recarga no es válido. No se modificó la billetera.'
+      );
+    }
+
     const balanceBefore = roundMoney(currentWallet.balance ?? 0);
     const reviewNote = (input.reviewNote || '').trim().slice(0, 240);
     const externalProviderRef = (input.externalProviderRef || '').trim().slice(0, 128);
