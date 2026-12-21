@@ -997,10 +997,15 @@ export const settleDelivery = onCall(async (request) => {
     const delRef = db.collection('deliveries').doc(deliveryId);
     const ledgerRef = db.collection('financialLedger').doc(ledgerId);
     const txRef = db.collection('transactions').doc(txId);
+    // Billetera y libro contable independientes de la plataforma.
+    const platformWalletRef = db.collection('platformWallets').doc('main');
+    const platformLedgerRef = db.collection('platformLedger').doc(ledgerId);
 
-    const [delSnap, ledgerSnap] = await Promise.all([
+    const [delSnap, ledgerSnap, platformWalletSnap, platformLedgerSnap] = await Promise.all([
       tx.get(delRef),
       tx.get(ledgerRef),
+      tx.get(platformWalletRef),
+      tx.get(platformLedgerRef),
     ]);
     if (!delSnap.exists) {
       throw new HttpsError('not-found', 'Viaje no encontrado.');
@@ -1196,6 +1201,40 @@ export const settleDelivery = onCall(async (request) => {
         claimedRewardIds: [],
         currency: 'NIO',
         updatedAt: now,
+      });
+    }
+
+    // Acreditar solo la comisión efectivamente cobrada al conductor.
+    // La misma transacción y el mismo ID determinista evitan duplicados.
+    if (commissionPaid > 0 && !platformLedgerSnap.exists) {
+      const platformWallet = platformWalletSnap.data() || {
+        balance: 0,
+        totalCollected: 0,
+        totalWithdrawn: 0,
+        currency: 'NIO',
+      };
+      const platformBalanceBefore = roundMoney(
+        Math.max(0, Number(platformWallet.balance || 0))
+      );
+      tx.set(platformWalletRef, {
+        balance: roundMoney(platformBalanceBefore + commissionPaid),
+        totalCollected: roundMoney(
+          Number(platformWallet.totalCollected || 0) + commissionPaid
+        ),
+        totalWithdrawn: roundMoney(Number(platformWallet.totalWithdrawn || 0)),
+        currency: 'NIO',
+        updatedAt: now,
+      }, { merge: true });
+      tx.create(platformLedgerRef, {
+        operationType: 'trip_commission_credit',
+        referenceId: deliveryId,
+        settlementId: ledgerId,
+        amount: commissionPaid,
+        currency: 'NIO',
+        status: 'confirmed',
+        sourceRef: `financialLedger/${ledgerId}`,
+        idempotencyKey: ledgerId,
+        createdAt: now,
       });
     }
 
