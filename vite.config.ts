@@ -20,10 +20,10 @@ export default defineConfig(() => {
         manifest: {
           id: base,
           lang: 'es',
-          name: 'Moto Mandados',
-          short_name: 'MotoMandados',
+          name: 'MotoSegura',
+          short_name: 'MotoSegura',
           description:
-            'Plataforma de entregas urgentes, viajes en moto, rutas GPS optimizadas y notificaciones en tiempo real.',
+            'MotoSegura conecta clientes y conductores para servicios de mandados, entregas urbanas y seguimiento de viajes.',
           theme_color: '#EA580C',
           background_color: '#131B2E',
           display: 'standalone',
@@ -57,7 +57,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'moto-mandados-pwa',
+          cacheId: 'motosegura-pwa-v2',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
