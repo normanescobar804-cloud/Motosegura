@@ -310,3 +310,51 @@ html.dark select option {
 }
 
 
+
+
+/* MotoSegura UI refresh · responsive surfaces and clearer hierarchy */
+:root {
+  --moto-ink: #101b33;
+  --moto-orange: #f97316;
+  --moto-orange-deep: #ea580c;
+  --moto-surface: #ffffff;
+  --moto-line: #e6eaf0;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100dvh;
+  background-image: radial-gradient(ellipse at 12% 0%, rgba(249,115,22,.045), transparent 34%);
+}
+
+button, a, input, select, textarea { touch-action: manipulation; }
+button:not(:disabled) { transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+button:active:not(:disabled) { transform: translateY(1px); }
+
+@media (min-width: 1024px) {
+  header.sticky {
+    backdrop-filter: saturate(150%) blur(14px);
+    background: rgba(255,255,255,.92);
+    border-bottom-color: rgba(226,232,240,.85);
+    box-shadow: 0 5px 22px rgba(15,23,42,.035);
+  }
+  html.dark header.sticky {
+    background: rgba(17,26,44,.92);
+    border-bottom-color: #24324b;
+  }
+}
+
+@media (max-width: 640px) {
+  main {
+    scroll-margin-top: 72px;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  select, textarea {
+    min-height: 42px;
+    font-size: 16px;
+  }
+  button { -webkit-tap-highlight-color: transparent; }
+}
+
+::selection { background: rgba(249,115,22,.18); color: #7c2d12; }
+html.dark ::selection { background: rgba(249,115,22,.32); color: #ffedd5; }
