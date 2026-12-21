@@ -343,6 +343,16 @@ export async function settleDeliveryTransaction(
       );
     }
 
+    // Financial settlement is allowed only after the driver confirms pickup.
+    // This prevents early completion and protects the 3% commission flow.
+    if (delivery.status !== 'picked_up') {
+      throw new FinanceHttpError(
+        409,
+        'TRIP_NOT_PICKED_UP',
+        'No puedes completar ni liquidar este viaje antes de recoger el pedido.'
+      );
+    }
+
     const driverUid = delivery.assignedRiderUid;
     const [tariffSnap, walletSnap, riderSnap, appSnap] = await Promise.all([
       tx.getDoc<TariffSettings>('settings', 'tariffs'),
