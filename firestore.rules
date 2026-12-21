@@ -1178,5 +1178,18 @@ service cloud.firestore {
         (isAdmin() || incoming().riderUid == request.auth.uid);
       allow update, delete: if false;
     }
+
+    // Finanzas de la plataforma: solo administradores verificados pueden consultar.
+    // Las escrituras quedan reservadas al entorno confiable de Cloud Functions/Admin SDK.
+    match /platformWallets/{walletId} {
+      allow get, list: if isAdmin() && walletId == 'main';
+      allow create, update, delete: if false;
+    }
+
+    match /platformLedger/{entryId} {
+      allow get, list: if isAdmin() && isValidId(entryId);
+      allow create, update, delete: if false;
+    }
+
   }
 }
