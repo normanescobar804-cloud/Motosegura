@@ -1260,6 +1260,87 @@ export const settleDelivery = onCall(async (request) => {
   });
 });
 
+/**
+ * Registra un retiro que el administrador ya ejecutó manualmente fuera de la app.
+ * No envía dinero ni llama a bancos/procesadores. El saldo se descuenta una sola vez.
+ */
+export const recordPlatformWithdrawal = onCall(async (request) => {
+  if (!request.auth || request.auth.token.email_verified !== true) {
+    throw new HttpsError('unauthenticated', 'Autenticación y correo verificado requeridos.');
+  }
+
+  const isAdmin = await assertAdminCaller(
+    request.auth.uid,
+    request.auth.token.email,
+    request.auth.token.admin
+  );
+  if (!isAdmin) {
+    throw new HttpsError('permission-denied', 'Solo el administrador puede registrar retiros.');
+  }
+
+  const rawKey = String(request.data?.idempotencyKey || '');
+  const idempotencyKey = rawKey.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 100);
+  const amount = roundMoney(Number(request.data?.amount));
+  const method = String(request.data?.method || '').trim().slice(0, 40);
+  const destination = String(request.data?.destination || '').trim().slice(0, 180);
+  const reference = String(request.data?.reference || '').trim().slice(0, 100);
+
+  if (!idempotencyKey || idempotencyKey.length < 8) {
+    throw new HttpsError('invalid-argument', 'Clave única de retiro inválida.');
+  }
+  if (!Number.isFinite(amount) || amount <= 0 || amount > 10000000) {
+    throw new HttpsError('invalid-argument', 'El monto del retiro debe ser mayor que cero y válido.');
+  }
+  if (!method || !destination || !reference) {
+    throw new HttpsError('invalid-argument', 'Indica método, destino y referencia de la transferencia realizada.');
+  }
+
+  const walletRef = db.collection('platformWallets').doc('main');
+  const ledgerRef = db.collection('platformLedger').doc(`withdrawal_${idempotencyKey}`);
+
+  return db.runTransaction(async (tx) => {
+    const [walletSnap, ledgerSnap] = await Promise.all([
+      tx.get(walletRef),
+      tx.get(ledgerRef),
+    ]);
+
+    if (ledgerSnap.exists) {
+      return { ok: true, alreadyRecorded: true, withdrawalId: ledgerRef.id };
+    }
+    if (!walletSnap.exists) {
+      throw new HttpsError('failed-precondition', 'La billetera de la plataforma todavía no existe.');
+    }
+
+    const wallet = walletSnap.data() || {};
+    const balance = roundMoney(Math.max(0, Number(wallet.balance || 0)));
+    if (amount > balance) {
+      throw new HttpsError('failed-precondition', 'El retiro supera el saldo disponible.');
+    }
+
+    const now = Timestamp.now();
+    tx.update(walletRef, {
+      balance: roundMoney(balance - amount),
+      totalWithdrawn: roundMoney(Number(wallet.totalWithdrawn || 0) + amount),
+      updatedAt: now,
+    });
+    tx.create(ledgerRef, {
+      operationType: 'platform_withdrawal',
+      amount,
+      currency: String(wallet.currency || 'NIO'),
+      method,
+      destination,
+      reference,
+      status: 'completed_manual',
+      idempotencyKey,
+      actorUid: request.auth!.uid,
+      createdAt: now,
+      note: 'Retiro ejecutado manualmente fuera de MotoSegura y registrado por el administrador.',
+    });
+
+    return { ok: true, alreadyRecorded: false, withdrawalId: ledgerRef.id, balanceAfter: roundMoney(balance - amount) };
+  });
+});
+
 export const reviewTopup = onCall(async (request) => {
   if (!request.auth || request.auth.token.email_verified !== true) {
     throw new HttpsError('unauthenticated', 'Autenticación requerida.');
