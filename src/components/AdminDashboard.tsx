@@ -374,6 +374,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       });
   }, [financialLedger, finDriverUid, finFromDate, finToDate]);
 
+  // The accounting ledger is the source of truth for settled trips and fees.
+  const confirmedLedger = adminFilteredLedger.filter(
+    (entry) => entry.status === 'confirmed'
+  );
+  const ledgerTripEntries = confirmedLedger.filter(
+    (entry) => entry.operationType === 'trip_settlement'
+  );
+  const ledgerCommissionGenerated = ledgerTripEntries.reduce(
+    (sum, entry) => sum + Number(entry.platformFee || 0),
+    0
+  );
+  const ledgerCommissionPaid = ledgerTripEntries.reduce(
+    (sum, entry) => sum + Number(entry.commissionPaid ?? entry.platformFee ?? 0),
+    0
+  );
+  const ledgerCommissionPending = wallets.reduce(
+    (sum, wallet) => sum + Number(wallet.pendingFees || 0),
+    0
+  );
+  const pendingTopupsAmount = pendingTopups.reduce(
+    (sum, topup) => sum + Number(topup.amount || 0),
+    0
+  );
+
   useEffect(() => {
     if (subTab !== 'verificacion_conductores') return;
     const id = window.setInterval(() => setNowMs(Date.now()), 1000);
@@ -764,7 +788,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
                 <div className="text-xs text-slate-500">Viajes completados</div>
                 <div className="font-mono tabular-nums text-xl font-bold text-slate-900 mt-0.5">
-                  {totalCompletedTrips.toLocaleString('es-NI')}
+                  {(financialLedger.length ? ledgerTripEntries.length : totalCompletedTrips).toLocaleString('es-NI')}
                 </div>
               </div>
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -778,10 +802,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   Comisión {tariffs.platformFeePct}% (Pagada)
                 </div>
                 <div className="font-mono tabular-nums text-xl font-bold text-emerald-700 mt-0.5">
-                  {formatCurrency(totalCommissionPaid, tariffs.currency)}
+                  {formatCurrency(financialLedger.length ? ledgerCommissionPaid : totalCommissionPaid, tariffs.currency)}
                 </div>
                 <div className="text-[11px] text-emerald-800/80 font-mono tabular-nums">
-                  Total generado: {formatCurrency(totalPlatformCommission, tariffs.currency)}
+                  Total generado: {formatCurrency(financialLedger.length ? ledgerCommissionGenerated : totalPlatformCommission, tariffs.currency)}
                 </div>
               </div>
               <div
@@ -803,7 +827,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     totalCommissionPending > 0 ? 'text-amber-900' : 'text-slate-900'
                   }`}
                 >
-                  {formatCurrency(totalCommissionPending, tariffs.currency)}
+                  {formatCurrency(ledgerCommissionPending || totalCommissionPending, tariffs.currency)}
                 </div>
               </div>
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
@@ -816,6 +840,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600 pt-1">
               <span>
                 Recargas pendientes: <strong className="font-mono text-orange-700">{pendingTopups.length}</strong>
+                <span className="text-slate-500">({formatCurrency(pendingTopupsAmount, tariffs.currency)})</span>
               </span>
               <span aria-hidden="true">·</span>
               <span>
