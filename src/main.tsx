@@ -1,6 +1,5 @@
 import { Component, ErrorInfo, ReactNode, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App.tsx';
 import './index.css';
 import { forceUpdateAndReloadApp } from './utils/pushNotifications';
 
@@ -106,10 +105,53 @@ class AppErrorBoundary extends Component<
   }
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <AppErrorBoundary>
-      <App />
-    </AppErrorBoundary>
-  </StrictMode>
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('No se encontró el contenedor principal de MotoSegura (#root).');
+}
+
+const root = createRoot(rootElement);
+root.render(
+  <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6">
+    <div className="text-center space-y-3">
+      <div className="mx-auto h-9 w-9 rounded-full border-4 border-orange-200 border-t-orange-600 animate-spin" />
+      <p className="text-sm font-semibold">Iniciando MotoSegura…</p>
+      <p className="text-xs text-slate-500">Preparando los módulos de la aplicación.</p>
+    </div>
+  </div>
 );
+
+void import('./App.tsx')
+  .then(({ default: App }) => {
+    root.render(
+      <StrictMode>
+        <AppErrorBoundary>
+          <App />
+        </AppErrorBoundary>
+      </StrictMode>
+    );
+  })
+  .catch((error: unknown) => {
+    const message =
+      error instanceof Error
+        ? `${error.name}: ${error.message}`
+        : String(error);
+    console.error('MotoSegura startup error:', error);
+    root.render(
+      <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-4">
+        <div className="w-full max-w-md bg-white border border-red-200 rounded-2xl p-6 shadow-lg space-y-4">
+          <div className="mx-auto h-11 w-11 rounded-full bg-red-50 text-red-600 flex items-center justify-center text-xl font-bold">!</div>
+          <h1 className="text-center text-lg font-bold">MotoSegura no pudo iniciar</h1>
+          <p className="text-sm text-slate-600 text-center">La página sí abrió, pero ocurrió un error al cargar la aplicación. Este mensaje nos ayudará a corregirlo.</p>
+          <pre className="p-3 rounded-lg bg-slate-100 border border-slate-200 text-xs text-red-800 whitespace-pre-wrap break-words">{message}</pre>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="w-full min-h-[44px] rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-semibold px-4 py-2.5"
+          >
+            Intentar de nuevo
+          </button>
+        </div>
+      </div>
+    );
+  });
