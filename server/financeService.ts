@@ -1622,6 +1622,10 @@ export async function queryFinancialLedger(
     totalPlatformFee: number;
     totalRiderNet: number;
     totalTopupsCredited: number;
+    totalCommissionPending: number;
+    pendingTopupsAmount: number;
+    pendingTopupsCount: number;
+    rejectedTopupsCount: number;
     tripCount: number;
   };
 }> {
@@ -1660,6 +1664,7 @@ export async function queryFinancialLedger(
   let totalPlatformFee = 0;
   let totalRiderNet = 0;
   let totalTopupsCredited = 0;
+  let totalCommissionPending = 0;
   let tripCount = 0;
 
   for (const e of entries) {
@@ -1667,11 +1672,29 @@ export async function queryFinancialLedger(
       totalGross += Number(e.grossAmount || 0);
       totalPlatformFee += Number(e.platformFee || 0);
       totalRiderNet += Number(e.riderNetAmount || 0);
+      totalCommissionPending += Number(e.commissionPending || 0);
       tripCount += 1;
     } else if (e.operationType === 'topup_credit' && e.status === 'confirmed') {
       totalTopupsCredited += Number(e.grossAmount || 0);
     }
   }
+
+  const topupDocs = await store.listCollection(
+    'topups',
+    targetUid ? [{ field: 'uid', op: '==', value: targetUid }] : undefined
+  );
+  const topupsInRange = topupDocs.filter((doc) => {
+    const createdAt = toTimestampMs(doc.data.createdAt);
+    if (typeof filters.fromMs === 'number' && filters.fromMs > 0 && createdAt < filters.fromMs) return false;
+    if (typeof filters.toMs === 'number' && filters.toMs > 0 && createdAt > filters.toMs) return false;
+    return true;
+  });
+  const pendingTopups = topupsInRange.filter((doc) => doc.data.status === 'pending');
+  const rejectedTopupsCount = topupsInRange.filter((doc) => doc.data.status === 'rejected').length;
+  const pendingTopupsAmount = pendingTopups.reduce(
+    (sum, doc) => sum + Number(doc.data.amount || 0),
+    0
+  );
 
   return {
     entries,
@@ -1680,6 +1703,10 @@ export async function queryFinancialLedger(
       totalPlatformFee: roundMoney(totalPlatformFee),
       totalRiderNet: roundMoney(totalRiderNet),
       totalTopupsCredited: roundMoney(totalTopupsCredited),
+      totalCommissionPending: roundMoney(totalCommissionPending),
+      pendingTopupsAmount: roundMoney(pendingTopupsAmount),
+      pendingTopupsCount: pendingTopups.length,
+      rejectedTopupsCount,
       tripCount,
     },
   };
