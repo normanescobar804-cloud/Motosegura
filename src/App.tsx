@@ -5152,7 +5152,7 @@ export default function App() {
 
   const updateBanner = pwaUpdateAvailable && (
     <div className="bg-slate-900 border-b border-orange-500/40 text-white px-4 py-2 text-xs flex flex-wrap items-center justify-center gap-3 sticky top-0 z-50">
-      <span>Hay una nueva versión actualizada de Moto Mandados disponible.</span>
+      <span>Hay una nueva versión actualizada de MotoSegura disponible.</span>
       <button
         type="button"
         disabled={reloadingApp}
@@ -5192,7 +5192,7 @@ export default function App() {
       <div className="min-h-screen bg-slate-50 dark-canvas flex items-center justify-center">
         <div className="flex items-center gap-3 text-sm font-medium text-slate-600">
           <MotoLogoEmblem size={32} />
-          <span>Iniciando Moto Mandados...</span>
+          <span>Iniciando MotoSegura...</span>
         </div>
       </div>
     );
@@ -5372,7 +5372,7 @@ export default function App() {
               <div className="flex items-center gap-2.5">
                 <MotoLogoEmblem color={currentRider.motoColor} size={34} />
                 <span className="font-display text-lg font-bold tracking-tight text-slate-900">
-                  Moto Mandados
+                  MotoSegura
                 </span>
               </div>
               <button
