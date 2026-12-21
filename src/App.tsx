@@ -5363,7 +5363,7 @@ export default function App() {
         )}
 
         <aside
-          className={`fixed lg:sticky top-0 left-0 z-40 h-dvh w-[85vw] max-w-[280px] lg:w-[264px] shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 ${
+          className={`moto-sidebar fixed lg:sticky top-0 left-0 z-40 h-dvh w-[85vw] max-w-[280px] lg:w-[264px] shrink-0 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 ${
             mobileNavOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
           }`}
         >
@@ -5385,7 +5385,7 @@ export default function App() {
               </button>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div className="moto-profile-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
               <div className="flex items-center justify-between gap-2.5 pb-2.5 border-b border-slate-200">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <UserAvatar
@@ -5584,7 +5584,7 @@ export default function App() {
         </aside>
 
         <div className="flex-1 min-w-0 flex flex-col">
-          <header className="sticky top-0 z-20 bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+          <header className="moto-topbar sticky top-0 z-20 bg-white border-b border-slate-200 px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <button
                 type="button"
@@ -5595,7 +5595,7 @@ export default function App() {
                 <Menu className="w-4 h-4" />
               </button>
               <div className="flex items-center gap-2 text-xs sm:text-sm min-w-0">
-                <span className="text-slate-400 hidden sm:inline">Moto Mandados</span>
+                <span className="text-slate-400 hidden sm:inline">MotoSegura</span>
                 <span className="text-slate-300 hidden sm:inline">/</span>
                 <h1 className="font-display font-bold text-slate-900 truncate">
                   {tabTitle[activeTab]}
