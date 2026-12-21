@@ -286,6 +286,93 @@ app.post('/api/finance/rewards/claim', async (req, res) => {
   }
 });
 
+app.get('/api/finance/admin/summary', async (req, res) => {
+  try {
+    const caller = await verifyCallerFromAuthHeader(req.headers.authorization);
+    if (!caller.isAdmin) {
+      res.status(403).json({
+        error: 'ADMIN_REQUIRED',
+        message: 'Solo administradores pueden consultar el resumen financiero global.',
+      });
+      return;
+    }
+
+    const store = createFinanceStoreForCaller(caller);
+    const [ledgerDocs, topupDocs, walletDocs] = await Promise.all([
+      store.listCollection('financialLedger'),
+      store.listCollection('topups'),
+      store.listCollection('wallets'),
+    ]);
+
+    const toMs = (value: unknown): number => {
+      if (typeof value === 'number') return value < 1e12 ? value * 1000 : value;
+      if (typeof value === 'string') {
+        const parsed = Date.parse(value);
+        return Number.isFinite(parsed) ? parsed : 0;
+      }
+      if (value instanceof Date) return value.getTime();
+      if (value && typeof value === 'object') {
+        const timestamp = value as { toMillis?: () => number; seconds?: number; _seconds?: number };
+        if (typeof timestamp.toMillis === 'function') return timestamp.toMillis();
+        if (typeof timestamp.seconds === 'number') return timestamp.seconds * 1000;
+        if (typeof timestamp._seconds === 'number') return timestamp._seconds * 1000;
+      }
+      return 0;
+    };
+    const money = (value: unknown) => {
+      const amount = Number(value || 0);
+      return Number.isFinite(amount) ? Math.round((amount + Number.EPSILON) * 100) / 100 : 0;
+    };
+
+    const now = Date.now();
+    const dayStart = new Date();
+    dayStart.setHours(0, 0, 0, 0);
+    const weekStart = new Date(dayStart);
+    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
+    const monthStart = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    const confirmedTrips = ledgerDocs.filter((doc) =>
+      doc.data.operationType === 'trip_settlement' && doc.data.status === 'confirmed'
+    );
+    const feeInPeriod = (start: number) =>
+      money(confirmedTrips.reduce((sum, doc) =>
+        toMs(doc.data.createdAt) >= start && toMs(doc.data.createdAt) <= now
+          ? sum + Number(doc.data.platformFee || 0)
+          : sum, 0
+      ));
+    const pendingTopups = topupDocs.filter((doc) => doc.data.status === 'pending');
+    const approvedTopups = topupDocs.filter((doc) => doc.data.status === 'approved');
+    const pendingFees = walletDocs.reduce((sum, doc) => sum + Math.max(0, Number(doc.data.pendingFees || 0)), 0);
+
+    res.json({
+      ok: true,
+      currency: 'NIO',
+      commissionRatePct: 3,
+      trips: {
+        completed: confirmedTrips.length,
+        today: confirmedTrips.filter((doc) => toMs(doc.data.createdAt) >= dayStart.getTime()).length,
+        thisWeek: confirmedTrips.filter((doc) => toMs(doc.data.createdAt) >= weekStart.getTime()).length,
+        thisMonth: confirmedTrips.filter((doc) => toMs(doc.data.createdAt) >= monthStart.getTime()).length,
+      },
+      commissions: {
+        totalCollected: money(confirmedTrips.reduce((sum, doc) => sum + Number(doc.data.platformFee || 0), 0)),
+        today: feeInPeriod(dayStart.getTime()),
+        thisWeek: feeInPeriod(weekStart.getTime()),
+        thisMonth: feeInPeriod(monthStart.getTime()),
+        pendingFromDrivers: money(pendingFees),
+      },
+      topups: {
+        approvedCount: approvedTopups.length,
+        approvedAmount: money(approvedTopups.reduce((sum, doc) => sum + Number(doc.data.amount || 0), 0)),
+        pendingCount: pendingTopups.length,
+        pendingAmount: money(pendingTopups.reduce((sum, doc) => sum + Number(doc.data.amount || 0), 0)),
+      },
+      generatedAt: new Date(now).toISOString(),
+    });
+  } catch (err) {
+    sendFinanceError(res, err);
+  }
+});
+
 app.get('/api/finance/ledger', async (req, res) => {
   try {
     const caller = await verifyCallerFromAuthHeader(req.headers.authorization);
