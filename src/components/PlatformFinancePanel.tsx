@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { collection, doc, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { getFunctions, httpsCallable } from 'firebase/functions';
+import { getApp } from 'firebase/app';
 import { db } from '../firebase';
 import { formatCurrency } from '../utils/tariffs';
 
@@ -28,6 +30,13 @@ function formatDate(value: PlatformEntry['createdAt'] | PlatformWallet['updatedA
 }
 
 export const PlatformFinancePanel: React.FC = () => {
+  const functions = getFunctions(getApp());
+  const [amount, setAmount] = useState('');
+  const [method, setMethod] = useState('Transferencia bancaria');
+  const [destination, setDestination] = useState('');
+  const [reference, setReference] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState('');
   const [wallet, setWallet] = useState<PlatformWallet | null>(null);
   const [entries, setEntries] = useState<PlatformEntry[]>([]);
   const [loading, setLoading] = useState(true);
@@ -51,6 +60,25 @@ export const PlatformFinancePanel: React.FC = () => {
     );
     return () => { stopWallet(); stopEntries(); };
   }, []);
+
+  const submitWithdrawal = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(''); setNotice('');
+    const value = Number(amount);
+    const available = Number(wallet?.balance || 0);
+    if (!Number.isFinite(value) || value <= 0 || value > available) { setError('El monto debe ser positivo y no superar el saldo disponible.'); return; }
+    if (!destination.trim() || !reference.trim()) { setError('Completa el destino y la referencia de la transferencia realizada.'); return; }
+    setSaving(true);
+    try {
+      const call = httpsCallable(functions, 'recordPlatformWithdrawal');
+      const idempotencyKey = `wd_${crypto.randomUUID().replace(/-/g, '')}`;
+      await call({ amount: value, method, destination: destination.trim(), reference: reference.trim(), idempotencyKey });
+      setNotice('Retiro registrado. El saldo se actualizará al confirmar Firebase.');
+      setAmount(''); setDestination(''); setReference('');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo registrar el retiro.');
+    } finally { setSaving(false); }
+  };
 
   const currency = wallet?.currency || 'NIO';
   const balance = Number(wallet?.balance || 0);
@@ -78,6 +106,16 @@ export const PlatformFinancePanel: React.FC = () => {
         {error && <p role="alert" className="mt-4 rounded-lg bg-red-500/15 p-3 text-sm text-red-200">{error}</p>}
         {!loading && !error && !wallet && <p className="mt-4 text-sm text-slate-300">La billetera se inicializará cuando se cobre la primera comisión. Aún no hay saldo acreditado.</p>}
       </div>
+      <form onSubmit={submitWithdrawal} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+        <div><h3 className="font-bold text-slate-900">Registrar retiro manual</h3><p className="text-xs text-slate-500">Primero realiza la transferencia fuera de MotoSegura. Después registra aquí la operación.</p></div>
+        <label className="block text-sm font-medium text-slate-700">Monto (C$)<input className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" type="number" min="0.01" step="0.01" max={Number(wallet?.balance || 0)} value={amount} onChange={(e) => setAmount(e.target.value)} required /></label>
+        <label className="block text-sm font-medium text-slate-700">Método<select className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" value={method} onChange={(e) => setMethod(e.target.value)}><option>Transferencia bancaria</option><option>Retiro en efectivo</option><option>Otro</option></select></label>
+        <label className="block text-sm font-medium text-slate-700">Destino / destinatario<input className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" maxLength={180} value={destination} onChange={(e) => setDestination(e.target.value)} placeholder="Banco o destinatario" required /></label>
+        <label className="block text-sm font-medium text-slate-700">Referencia / comprobante<input className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2" maxLength={100} value={reference} onChange={(e) => setReference(e.target.value)} placeholder="Número de comprobante" required /></label>
+        <button disabled={saving || loading || !wallet} className="w-full rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white disabled:opacity-50">{saving ? 'Registrando...' : 'Registrar retiro realizado'}</button>
+        <p className="text-xs text-amber-700">No envía dinero ni se conecta con bancos. Solo registra una transferencia que ya realizaste.</p>
+      </form>
+      {notice && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{notice}</p>}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <div className="border-b border-slate-100 px-4 py-4"><h3 className="font-bold text-slate-900">Últimas comisiones acreditadas</h3><p className="text-xs text-slate-500">Últimos 30 registros · consulta de solo lectura</p></div>
         {entries.length === 0 ? <p className="p-6 text-center text-sm text-slate-500">Todavía no hay comisiones registradas.</p> : (
