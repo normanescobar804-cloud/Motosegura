@@ -124,6 +124,7 @@ import {
 import { PassengerConsole } from './components/PassengerConsole';
 import { ChatDrawer, ChatTarget } from './components/ChatDrawer';
 import { AdminDashboard } from './components/AdminDashboard';
+import { PlatformFinancePanel } from './components/PlatformFinancePanel';
 import { FinancePanel } from './components/FinancePanel';
 import { ProfilePanel } from './components/ProfilePanel';
 import { UrgentDispatchModal } from './components/UrgentDispatchModal';
@@ -5929,7 +5930,9 @@ export default function App() {
               ))}
 
             {activeTab === 'admin' && isAdminUser && (
-              <AdminDashboard
+              <>
+                <PlatformFinancePanel />
+                <AdminDashboard
                 riders={allRiders}
                 deliveries={deliveries}
                 transactions={transactions}
@@ -5956,6 +5959,7 @@ export default function App() {
                 onLoadRiderRouteHistory={handleLoadRiderRouteHistory}
                 onSubscribeRiderRouteHistory={handleSubscribeRiderRouteHistory}
               />
+              </>
             )}
 
             {activeTab === 'wallet' && (
