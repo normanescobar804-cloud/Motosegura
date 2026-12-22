@@ -664,6 +664,49 @@ export const RiderConsole: React.FC<RiderConsoleProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Panel de bienvenida y rendimiento del conductor */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-5 sm:p-7 text-white shadow-xl">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-orange-500/20 blur-3xl" />
+        <div className="relative flex flex-col gap-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">MotoSegura · Panel del conductor</p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight">¡Hola, {currentRider.displayName.split(' ')[0]}!</h2>
+              <p className="mt-1 text-sm text-slate-300">Tu jornada, tus rutas y tus ganancias en un solo lugar.</p>
+            </div>
+            <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-bold ${currentRider.status === 'available' ? 'bg-emerald-400/15 text-emerald-300 ring-1 ring-emerald-400/30' : currentRider.status === 'on_route' ? 'bg-orange-400/15 text-orange-200 ring-1 ring-orange-400/30' : 'bg-slate-700 text-slate-300 ring-1 ring-slate-600'}`}>
+              <span className={`h-2 w-2 rounded-full ${currentRider.status === 'available' ? 'bg-emerald-400' : currentRider.status === 'on_route' ? 'bg-orange-400' : 'bg-slate-400'}`} />
+              {currentRider.status === 'available' ? 'Disponible' : currentRider.status === 'on_route' ? 'En ruta' : 'Inactivo'}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Ganancia neta de hoy</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{formatCurrency(todayEarnings.netTotal, tariffs.currency)}</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Viajes completados hoy</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{todayEarnings.count}</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Saldo de billetera</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{formatCurrency(wallet.balance, tariffs.currency)}</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Viajes activos</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{myActiveStops.length}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-400">Unidad {currentRider.motoName} · {currentRider.departmentName}</p>
+            {onOpenFinance && (
+              <button type="button" onClick={onOpenFinance} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-orange-950/30 transition hover:bg-orange-400">
+                <WalletIcon className="h-4 w-4" /> Ver mis finanzas
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
       {/* Rider Unit Identity, Saldo, Rating & Live GPS Controls */}
       <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
