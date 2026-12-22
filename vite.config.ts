@@ -57,7 +57,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          cacheId: 'motosegura-pwa-v2',
+          cacheId: 'motosegura-pwa-v3',
           cleanupOutdatedCaches: true,
           skipWaiting: true,
           clientsClaim: true,
