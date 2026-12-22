@@ -588,3 +588,54 @@ html.dark .moto-topbar {
 html.dark .moto-topbar h1 {
   color: #f8fafc;
 }
+
+
+/* MotoSegura · tipografía más legible y controles cómodos */
+body {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.text-xs {
+  font-size: .8125rem !important;
+  line-height: 1.35rem !important;
+}
+.text-sm {
+  font-size: .9375rem !important;
+  line-height: 1.45rem !important;
+}
+.text-base {
+  font-size: 1rem !important;
+  line-height: 1.55rem !important;
+}
+.text-lg {
+  line-height: 1.6 !important;
+}
+main p,
+main label {
+  line-height: 1.55;
+}
+main button,
+.moto-sidebar nav button {
+  min-height: 44px;
+}
+@media (max-width: 640px) {
+  body {
+    font-size: 16px;
+  }
+  main .text-xs,
+  .moto-sidebar .text-xs {
+    font-size: .8125rem !important;
+  }
+  main .text-sm,
+  .moto-sidebar .text-sm {
+    font-size: .9375rem !important;
+  }
+  main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  main [class*="rounded-xl"],
+  main [class*="rounded-2xl"] {
+    scroll-margin-top: 76px;
+  }
+}
