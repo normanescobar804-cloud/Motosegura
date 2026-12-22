@@ -266,7 +266,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           <div className="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0">
             <MotoLogoEmblem size={32} />
             <span className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-              Moto Mandados
+              MotoSegura
             </span>
           </div>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
@@ -351,12 +351,12 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Left / Primary Auth & Headline Column */}
-        <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
+        <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
           <div className="space-y-3">
-            <div className="text-xs font-medium text-orange-700 flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span>Moto Mandados</span>
+            <div className="text-xs font-bold uppercase tracking-[.16em] text-orange-700 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span>MotoSegura</span>
               <span aria-hidden="true">·</span>
               <span>Delivery</span>
               <span aria-hidden="true">·</span>
@@ -483,7 +483,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-bold text-slate-900">
                       <Lock className="w-4 h-4 text-emerald-700 shrink-0" />
-                      <span>Acceso Seguro Moto Mandados</span>
+                      <span>Acceso Seguro MotoSegura</span>
                     </div>
                     <span className="text-[11px] font-medium text-slate-500">
                       Correo verificado · Cifrado TLS
@@ -1039,7 +1039,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         </div>
 
         {/* Right / Moto Showcase Column */}
-        <div className="lg:col-span-6 flex items-stretch">
+        <div className="order-1 lg:order-2 lg:col-span-6 flex items-stretch">
           <HeroMotoIllustration />
         </div>
       </main>
