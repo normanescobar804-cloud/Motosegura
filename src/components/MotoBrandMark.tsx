@@ -3,7 +3,7 @@ import { Camera } from 'lucide-react';
 import { getInitials } from '../utils/avatarImage';
 
 export const MOTO_UNIT_PHOTO =
-  '/assets/aistudio/IMG_2a5b2fe4-46b7-4e75-b297-8bd59581843e_61beae0e.jpg';
+  `${import.meta.env.BASE_URL}assets/aistudio/IMG_2a5b2fe4-46b7-4e75-b297-8bd59581843e_61beae0e.jpg`;
 
 interface MotoLogoProps {
   color?: string;
