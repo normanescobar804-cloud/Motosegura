@@ -708,7 +708,7 @@ export const RiderConsole: React.FC<RiderConsoleProps> = ({
         </div>
       </section>
       {/* Rider Unit Identity, Saldo, Rating & Live GPS Controls */}
-      <div className="bg-white border border-slate-200 rounded-xl p-3.5 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-orange-50/70 p-4 sm:p-5 shadow-md shadow-slate-200/50 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
           <div className="flex items-center gap-3.5">
             <UserAvatar
