@@ -438,3 +438,153 @@ html.dark .moto-topbar {
 html.dark .moto-sidebar nav button[class*="bg-slate-900"] {
   background: linear-gradient(110deg, #263b60, #344d75);
 }
+
+
+/* MotoSegura 2026 · nueva identidad visual visible */
+:root {
+  --moto-navy-950: #0b1427;
+  --moto-navy-900: #111f39;
+  --moto-navy-800: #1b3155;
+  --moto-accent: #f97316;
+}
+body {
+  background-color: #f1f5f9;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, rgba(249,115,22,.10), transparent 30%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+}
+.moto-sidebar {
+  color: #e5edf8;
+  background: linear-gradient(180deg, var(--moto-navy-950) 0%, #101d35 55%, #172945 100%);
+  border-right: 1px solid rgba(148,163,184,.18);
+  box-shadow: 12px 0 36px rgba(11,20,39,.12);
+}
+.moto-sidebar > div:first-child {
+  padding: 1.25rem 1rem;
+}
+.moto-sidebar > div:first-child > div:first-child span {
+  color: #fff;
+  letter-spacing: -.04em;
+}
+.moto-sidebar .moto-profile-card {
+  color: #f8fafc;
+  background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.055));
+  border: 1px solid rgba(203,213,225,.2);
+  border-radius: 1.25rem;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 14px 28px rgba(0,0,0,.12);
+}
+.moto-sidebar .moto-profile-card .text-slate-900,
+.moto-sidebar .moto-profile-card .text-slate-800 {
+  color: #f8fafc;
+}
+.moto-sidebar .moto-profile-card .text-slate-500,
+.moto-sidebar .moto-profile-card .text-slate-600 {
+  color: #a9bad1;
+}
+.moto-sidebar .moto-profile-card .border-slate-200 {
+  border-color: rgba(203,213,225,.18);
+}
+.moto-sidebar nav button {
+  min-height: 46px;
+  border-radius: .9rem;
+  color: #c6d3e5;
+  padding-left: .9rem;
+  padding-right: .9rem;
+}
+.moto-sidebar nav button[class*="bg-slate-900"] {
+  color: #fff;
+  background: linear-gradient(110deg, #f97316, #ea580c);
+  box-shadow: 0 8px 22px rgba(249,115,22,.24);
+}
+.moto-sidebar nav button:hover:not([class*="bg-slate-900"]) {
+  color: #fff;
+  background: rgba(255,255,255,.09);
+}
+.moto-sidebar .border-t.border-slate-200 {
+  border-color: rgba(203,213,225,.18);
+}
+.moto-sidebar > div:last-child button {
+  color: #c6d3e5;
+}
+.moto-sidebar > div:last-child button:hover {
+  color: #fff;
+  background: rgba(255,255,255,.09);
+}
+.moto-topbar {
+  min-height: 70px;
+  background: rgba(255,255,255,.88);
+  border-bottom: 1px solid #dce4ef;
+  box-shadow: 0 8px 28px rgba(15,23,42,.055);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+.moto-topbar h1 {
+  color: #101b33;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 800;
+}
+.moto-topbar button {
+  border-radius: .85rem;
+}
+main {
+  max-width: 1520px;
+  padding-top: clamp(1rem, 2vw, 1.75rem);
+}
+main > * {
+  animation: moto-enter .28s ease both;
+}
+main [class*="rounded-2xl"][class*="border"],
+main [class*="rounded-xl"][class*="border"] {
+  border-color: #e0e7f0;
+  box-shadow: 0 8px 24px rgba(15,23,42,.035);
+}
+main [class*="rounded-2xl"][class*="border"]:hover,
+main [class*="rounded-xl"][class*="border"]:hover {
+  box-shadow: 0 12px 30px rgba(15,23,42,.075);
+}
+@keyframes moto-enter {
+  from { opacity: .75; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 1023px) {
+  .moto-sidebar {
+    width: min(86vw, 310px);
+    box-shadow: 22px 0 55px rgba(2,8,23,.35);
+  }
+  .moto-topbar {
+    min-height: 64px;
+    padding-top: .65rem;
+    padding-bottom: .65rem;
+  }
+  main {
+    padding-left: .85rem;
+    padding-right: .85rem;
+    padding-bottom: max(6rem, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 480px) {
+  .moto-topbar {
+    gap: .35rem;
+  }
+  .moto-topbar > div:last-child {
+    gap: .35rem;
+  }
+  .moto-topbar button {
+    min-width: 38px;
+    min-height: 38px;
+    padding-left: .5rem;
+    padding-right: .5rem;
+  }
+}
+html.dark body {
+  background-image: radial-gradient(ellipse at 0% 0%, rgba(249,115,22,.08), transparent 34%), linear-gradient(180deg,#090e1a,#0d1729);
+}
+html.dark .moto-sidebar {
+  background: linear-gradient(180deg,#070d19 0%,#0d1729 60%,#14233c 100%);
+}
+html.dark .moto-topbar {
+  background: rgba(12,20,36,.92);
+  border-bottom-color: #26354d;
+}
+html.dark .moto-topbar h1 {
+  color: #f8fafc;
+}
