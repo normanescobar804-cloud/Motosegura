@@ -260,8 +260,8 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   const visibleError = localError || authError;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark-canvas flex flex-col">
-      <header className="w-full bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div className="moto-auth-shell min-h-screen bg-slate-50 dark-canvas flex flex-col">
+      <header className="moto-auth-header w-full bg-white border-b border-slate-200 sticky top-0 z-20">
         <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-2.5 sm:gap-3 whitespace-nowrap shrink-0">
             <MotoLogoEmblem size={32} />
@@ -351,7 +351,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+      <main className="moto-auth-main flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-5 sm:py-10 lg:py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Left / Primary Auth & Headline Column */}
         <div className="order-2 lg:order-1 lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
           <div className="space-y-3">
