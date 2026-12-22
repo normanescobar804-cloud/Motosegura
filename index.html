@@ -4,38 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>MotoSegura — Plataforma Inteligente de Mandados</title>
-    <meta
-      name="description"
-      content="MotoSegura conecta clientes y conductores para servicios de mandados, entregas urbanas y seguimiento de viajes con control financiero transparente."
-    />
-    <meta property="og:title" content="MotoSegura — Plataforma Inteligente de Mandados" />
-    <meta
-      property="og:description"
-      content="Solicita mandados, conecta con conductores y gestiona entregas urbanas de forma segura."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="./pwa-512x512.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="./pwa-512x512.png" />
-    <meta name="theme-color" content="#EA580C" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="MotoSegura" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
-    <link rel="icon" type="image/png" sizes="512x512" href="./pwa-512x512.png" />
-    <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <meta name="description" content="MotoSegura conecta clientes y conductores para servicios de mandados, entregas urbanas y seguimiento de viajes con control financiero transparente." />
+    <meta name="theme-color" content="#131B2E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      html,body{min-height:100%;margin:0;background:#101827;color:#fff;font-family:system-ui,sans-serif}
+      #boot-fallback{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
+      #boot-fallback .panel{max-width:420px;border:1px solid #334155;border-radius:20px;padding:24px;background:#172235}
+      #boot-fallback h1{color:#fb923c;font-size:25px;margin:0 0 12px}
+      #boot-fallback p{line-height:1.55;color:#e2e8f0}
+      #boot-fallback small{color:#94a3b8;overflow-wrap:anywhere}
+      #boot-fallback button{background:#ea580c;color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:16px}
+    </style>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-orange-100 selection:text-orange-900">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="root">
+      <div id="boot-fallback"><div class="panel">
+        <h1>MotoSegura</h1>
+        <p>Iniciando la aplicación…</p>
+        <small>Si esta pantalla no cambia, estamos comprobando el arranque.</small>
+      </div></div>
+    </div>
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        var shown = false;
+        function report(message) {
+          if (shown || !root) return;
+          shown = true;
+          root.innerHTML = '<div id="boot-fallback"><div class="panel"><h1>MotoSegura no pudo iniciar</h1><p>El navegador no logró cargar el programa principal.</p><p>Detalle: <small>' + String(message || 'No se recibió respuesta del programa').replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}) + '</small></p><button onclick="location.reload()">Intentar de nuevo</button></div></div>';
+        }
+        window.addEventListener('error', function(e){ if (e && (e.filename || e.message)) report(e.message || e.filename); }, true);
+        window.addEventListener('unhandledrejection', function(e){ report(e.reason && (e.reason.message || e.reason) || 'Error al iniciar módulos'); });
+        setTimeout(function(){ if (root && (!root.firstElementChild || root.firstElementChild.id === 'boot-fallback')) report('El módulo principal no respondió en 12 segundos.'); }, 12000);
+      })();
+    </script>
+    <script type="module" src="/Motosegura/assets/index-CyzNObLz.js"></script>
+    <link rel="stylesheet" href="/Motosegura/assets/index-YltlOUv2.css" />
   </body>
 </html>
