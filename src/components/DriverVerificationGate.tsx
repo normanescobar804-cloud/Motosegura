@@ -128,6 +128,7 @@ const DocPhotoField: React.FC<DocPhotoFieldProps> = ({
             <Trash2 className="w-3.5 h-3.5" />
           </button>
         )}
+        </div>
       </div>
     </div>
   );
@@ -259,7 +260,7 @@ export const DriverVerificationGate: React.FC<DriverVerificationGateProps> = ({
     }
     if (age < MIN_DRIVER_AGE) {
       setFormError(
-        `Debes tener ${MIN_DRIVER_AGE} años o más para registrarte y trabajar como conductor en Moto Mandados (edad actual: ${age} años).`
+        `Debes tener ${MIN_DRIVER_AGE} años o más para registrarte y trabajar como conductor en MotoSegura (edad actual: ${age} años).`
       );
       return;
     }
@@ -512,7 +513,14 @@ export const DriverVerificationGate: React.FC<DriverVerificationGateProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6">
+      <div className="bg-white border border-slate-200 rounded-2xl p-0 shadow-xl shadow-slate-900/5 overflow-hidden space-y-0">
+        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-800 px-5 py-5 sm:px-7 sm:py-6 text-white">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-2xl bg-orange-500/15 border border-orange-400/30 flex items-center justify-center shrink-0"><Bike className="w-7 h-7 text-orange-400" /></div>
+            <div className="min-w-0"><div className="text-[11px] font-extrabold uppercase tracking-[.18em] text-orange-300">MotoSegura · Centro de verificación</div><div className="text-lg sm:text-xl font-extrabold tracking-tight">Registro oficial de conductor</div><div className="text-xs sm:text-sm text-slate-300 mt-1">Documentación segura para activar tu cuenta de conductor.</div></div>
+          </div>
+        </div>
+        <div className="p-5 sm:p-7 space-y-6">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 pb-5 border-b border-slate-200">
           <div className="flex items-start gap-4">
             <div className="w-12 h-12 rounded-xl bg-orange-50 border border-orange-200 flex items-center justify-center shrink-0">
@@ -520,7 +528,7 @@ export const DriverVerificationGate: React.FC<DriverVerificationGateProps> = ({
             </div>
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-orange-700">
-                Requisitos Obligatorios para Trabajar en Moto Mandados
+                Requisitos obligatorios para conducir en MotoSegura
               </div>
               <h2 className="font-display text-2xl font-bold text-slate-900 mt-0.5">
                 Formulario de Documentos del Conductor
