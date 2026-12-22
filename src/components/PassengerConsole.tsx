@@ -607,6 +607,49 @@ export const PassengerConsole: React.FC<PassengerConsoleProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* Portada principal del pasajero */}
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-5 sm:p-7 text-white shadow-xl">
+        <div className="pointer-events-none absolute -right-10 -top-16 h-48 w-48 rounded-full bg-orange-500/20 blur-3xl" />
+        <div className="relative flex flex-col gap-5">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-300">MotoSegura · Área de pasajero</p>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black tracking-tight">¡Hola, {currentUser.displayName.split(' ')[0]}!</h2>
+              <p className="mt-1 max-w-xl text-sm text-slate-300">Muévete con confianza. Solicita un viaje o envía lo que necesitas, de forma rápida y segura.</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.08] p-2">
+              <UserAvatar photoUrl={currentUser.photoUrl} name={currentUser.displayName} color={currentUser.motoColor} size={48} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Saldo disponible</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{formatCurrency(wallet.balance, tariffs.currency)}</p>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Conductores disponibles</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{availableDrivers.length}</p>
+            </div>
+            <div className="col-span-2 sm:col-span-1 rounded-xl border border-white/10 bg-white/[0.07] p-3">
+              <p className="text-[11px] text-slate-300">Solicitudes activas</p>
+              <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{myPassengerRequests.filter((d) => d.status !== 'delivered' && d.status !== 'cancelled').length}</p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-xs text-slate-400">Servicio en {activeDept.name}</p>
+            <div className="flex flex-wrap gap-2">
+              <button type="button" onClick={() => { formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2 text-xs font-bold text-white shadow-lg shadow-orange-950/30 transition hover:bg-orange-400">
+                <Bike className="h-4 w-4" /> Solicitar un viaje
+              </button>
+              {onOpenWallet && (
+                <button type="button" onClick={onOpenWallet} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold text-white transition hover:bg-white/15">
+                  <WalletIcon className="h-4 w-4" /> Mi billetera
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-4 flex items-center justify-between gap-3">
