@@ -639,3 +639,62 @@ main button,
     scroll-margin-top: 76px;
   }
 }
+
+
+/* MotoSegura premium auth refresh */
+.moto-auth-shell {
+  background:
+    radial-gradient(ellipse at 78% 8%, rgba(249,115,22,.14), transparent 34%),
+    linear-gradient(145deg, #080e1b 0%, #101b33 54%, #090f1d 100%);
+  color: #f8fafc;
+}
+.moto-auth-header {
+  background: rgba(10, 17, 31, .94);
+  border-bottom-color: rgba(148,163,184,.18);
+  backdrop-filter: blur(16px);
+}
+.moto-auth-header .text-slate-900,
+.moto-auth-header .text-slate-600 { color: #f1f5f9; }
+.moto-auth-header button.bg-white {
+  background: #17243a;
+  border-color: #34445e;
+  color: #e2e8f0;
+}
+.moto-auth-main > div:first-child h1 { color: #fff; }
+.moto-auth-main > div:first-child p { color: #cbd5e1; }
+.moto-auth-main > div:first-child .text-orange-700 { color: #fb923c; }
+.moto-auth-main [id="seguridad"] {
+  background: #111c30;
+  border-color: #2b3b56;
+  box-shadow: 0 22px 55px rgba(0,0,0,.28);
+}
+.moto-auth-main [id="seguridad"] .text-slate-900,
+.moto-auth-main [id="seguridad"] .text-slate-800 { color: #f1f5f9; }
+.moto-auth-main [id="seguridad"] .text-slate-700 { color: #cbd5e1; }
+.moto-auth-main [id="seguridad"] .text-slate-600,
+.moto-auth-main [id="seguridad"] .text-slate-500 { color: #9eacc1; }
+.moto-auth-main [id="seguridad"] .bg-slate-100,
+.moto-auth-main [id="seguridad"] .bg-slate-50 {
+  background: #182740;
+  border-color: #34445e;
+}
+.moto-auth-main [id="seguridad"] .bg-white {
+  background: #1d2c45;
+}
+.moto-auth-main [id="seguridad"] input {
+  background: #0b1425;
+  color: #f8fafc;
+  border-color: #3a4b66;
+}
+.moto-auth-main [id="seguridad"] input::placeholder { color: #8190a7; }
+.moto-auth-main [id="seguridad"] .border-slate-200,
+.moto-auth-main [id="seguridad"] .border-slate-300 { border-color: #34445e; }
+.moto-auth-main [id="seguridad"] button.bg-orange-600 {
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  box-shadow: 0 8px 22px rgba(234,88,12,.22);
+}
+@media (max-width: 640px) {
+  .moto-auth-main { padding-top: 1.25rem; }
+  .moto-auth-main > div:first-child h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+  .moto-auth-main [id="seguridad"] { border-radius: 1.25rem; }
+}
