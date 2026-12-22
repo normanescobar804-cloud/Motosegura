@@ -72,7 +72,7 @@ export const MotoLogoEmblem: React.FC<MotoLogoProps> = ({
     return (
       <img
         src={APP_BRAND_ICON}
-        alt="Logotipo Moto Mandados"
+        alt="Logotipo MotoSegura"
         width={size}
         height={size}
         onError={() => setImgFailed(true)}
@@ -300,7 +300,7 @@ export const HeroMotoIllustration: React.FC = () => {
   return (
     <div className="relative w-full h-full min-h-[340px] rounded-2xl bg-slate-900 overflow-hidden border border-slate-800 flex flex-col justify-between p-6 lg:p-8 gap-6">
       <div className="flex items-center justify-between text-xs text-slate-300">
-        <span className="font-semibold text-white">Unidad Oficial Moto Mandados</span>
+        <span className="font-semibold text-white">Unidad Oficial MotoSegura</span>
         <span className="font-mono tabular-nums text-orange-400">
           Chasis Naranja · Baúl de Carga
         </span>
@@ -322,7 +322,7 @@ export const HeroMotoIllustration: React.FC = () => {
 
       <div className="pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-300">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-white">Moto Mandados</span>
+          <span className="font-semibold text-white">MotoSegura</span>
           <span aria-hidden="true" className="text-slate-600">·</span>
           <span>Despacho, Pasajero y Rutas en Motocicleta</span>
         </div>
