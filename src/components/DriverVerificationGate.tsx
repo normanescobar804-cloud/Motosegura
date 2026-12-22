@@ -130,7 +130,6 @@ const DocPhotoField: React.FC<DocPhotoFieldProps> = ({
         )}
         </div>
       </div>
-    </div>
   );
 };
 
