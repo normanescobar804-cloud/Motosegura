@@ -34,14 +34,14 @@
         function report(message) {
           if (shown || !root) return;
           shown = true;
-          root.innerHTML = '<div id="boot-fallback"><div class="panel"><h1>MotoSegura no pudo iniciar</h1><p>El navegador no logró cargar el programa principal.</p><p>Detalle: <small>' + String(message || 'No se recibió respuesta del programa').replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}) + '</small></p><button onclick="location.reload()">Intentar de nuevo</button></div></div>';
+          var safe = String(message || 'No se recibió respuesta del programa').replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
+          root.innerHTML = '<div id="boot-fallback"><div class="panel"><h1>MotoSegura no pudo iniciar</h1><p>El navegador no logró cargar el programa principal.</p><p>Detalle: <small>' + safe + '</small></p><button onclick="location.reload()">Intentar de nuevo</button></div></div>';
         }
         window.addEventListener('error', function(e){ if (e && (e.filename || e.message)) report(e.message || e.filename); }, true);
         window.addEventListener('unhandledrejection', function(e){ report(e.reason && (e.reason.message || e.reason) || 'Error al iniciar módulos'); });
         setTimeout(function(){ if (root && (!root.firstElementChild || root.firstElementChild.id === 'boot-fallback')) report('El módulo principal no respondió en 12 segundos.'); }, 12000);
       })();
     </script>
-    <script type="module" src="/Motosegura/assets/index-CyzNObLz.js"></script>
-    <link rel="stylesheet" href="/Motosegura/assets/index-YltlOUv2.css" />
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
