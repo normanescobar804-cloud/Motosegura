@@ -53,7 +53,7 @@ import {
   getRadarBand,
 } from '../utils/radar';
 import { LiveFleetMap, MapsConfiguredContext, usePlaceAutocomplete } from './LiveFleetMap';
-import { MotoPhotoBadge, MotoTricolorBadge, TRICOLOR_MOTO_PALETTE, UserAvatar } from './MotoBrandMark';
+import { MOTO_UNIT_PHOTO, MotoPhotoBadge, MotoTricolorBadge, TRICOLOR_MOTO_PALETTE, UserAvatar } from './MotoBrandMark';
 import { ProximityRadarPanel } from './ProximityRadarPanel';
 import { ChatTarget } from './ChatDrawer';
 import type { CreateBankTopupInput } from './WalletQrPanel';
@@ -633,6 +633,16 @@ export const PassengerConsole: React.FC<PassengerConsoleProps> = ({
             <div className="col-span-2 sm:col-span-1 rounded-xl border border-white/10 bg-white/[0.07] p-3">
               <p className="text-[11px] text-slate-300">Solicitudes activas</p>
               <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{myPassengerRequests.filter((d) => d.status !== 'delivered' && d.status !== 'cancelled').length}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/45 p-3 sm:p-4">
+            <div className="flex h-24 w-32 sm:h-28 sm:w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
+              <img src={MOTO_UNIT_PHOTO} alt="Motocicleta oficial MotoSegura" className="h-full w-full object-contain" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300">Viaja con confianza</p>
+              <p className="mt-1 text-base sm:text-lg font-extrabold text-white">Tu ciudad, a un viaje de distancia</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">Solicita una moto y sigue el servicio desde el mapa en vivo.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1639,7 +1649,7 @@ export const PassengerConsole: React.FC<PassengerConsoleProps> = ({
               }}
               zoom={activeDept.zoom}
               currency={tariffs.currency}
-              className="h-[260px] sm:h-[360px]"
+              className="h-[340px] sm:h-[440px] lg:h-[500px]"
             />
           </div>
 
