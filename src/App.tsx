@@ -1,4 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+
+let mapsAuthFailureDetected = false;
+
+if (typeof window !== 'undefined') {
+  (window as Window & { gm_authFailure?: () => void }).gm_authFailure = () => {
+    mapsAuthFailureDetected = true;
+    window.dispatchEvent(new Event('motosegura-maps-auth-failure'));
+  };
+}
 import { APIProvider } from '@vis.gl/react-google-maps';
 import { User } from 'firebase/auth';
 import {
@@ -314,6 +323,9 @@ export default function App() {
     import.meta.env.VITE_GOOGLE_MAPS_API_KEY || ''
   );
   const [quotaExceeded, setQuotaExceeded] = useState(false);
+  const [mapsApiLoadFailed, setMapsApiLoadFailed] = useState(
+    () => mapsAuthFailureDetected
+  );
 
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -430,6 +442,15 @@ export default function App() {
     const handler = () => setQuotaExceeded(true);
     window.addEventListener('gmp-quota-exceeded', handler);
     return () => window.removeEventListener('gmp-quota-exceeded', handler);
+  }, []);
+
+  useEffect(() => {
+    const handleMapsAuthFailure = () => setMapsApiLoadFailed(true);
+    window.addEventListener('motosegura-maps-auth-failure', handleMapsAuthFailure);
+    if (mapsAuthFailureDetected) setMapsApiLoadFailed(true);
+    return () => {
+      window.removeEventListener('motosegura-maps-auth-failure', handleMapsAuthFailure);
+    };
   }, []);
 
   useEffect(() => {
@@ -5169,6 +5190,15 @@ export default function App() {
     </div>
   );
 
+  const mapsErrorBanner = mapsApiLoadFailed && (
+    <div
+      role="alert"
+      className="bg-red-50 border-b border-red-200 text-red-900 px-4 py-3 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm"
+    >
+      Google Maps rechazó la autorización de esta aplicación. El mapa no puede mostrarse hasta corregir la clave, sus restricciones o la facturación en Google Cloud.
+    </div>
+  );
+
   const quotaBanner = quotaExceeded && (
     <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
       <span>
@@ -6136,6 +6166,7 @@ export default function App() {
       value={{ theme, setTheme: handleChangeTheme, toggleTheme }}
     >
       {updateBanner}
+      {mapsErrorBanner}
       {quotaBanner}
       <MapsConfiguredContext.Provider value={Boolean(mapsApiKey)}>
         {mapsApiKey ? (
@@ -6144,6 +6175,10 @@ export default function App() {
             libraries={['places', 'routes', 'geometry', 'marker', 'maps']}
             language="es"
             region="NI"
+            onError={(error) => {
+              console.error('Google Maps API failed to load:', error);
+              setMapsApiLoadFailed(true);
+            }}
           >
             {content}
           </APIProvider>
