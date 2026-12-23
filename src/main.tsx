@@ -111,15 +111,7 @@ if (!rootElement) {
 }
 
 const root = createRoot(rootElement);
-root.render(
-  <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6">
-    <div className="text-center space-y-3">
-      <div className="mx-auto h-9 w-9 rounded-full border-4 border-orange-200 border-t-orange-600 animate-spin" />
-      <p className="text-sm font-semibold">Iniciando MotoSegura…</p>
-      <p className="text-xs text-slate-500">Preparando los módulos de la aplicación.</p>
-    </div>
-  </div>
-);
+root.render(null);
 
 void import('./App.tsx')
   .then(({ default: App }) => {
