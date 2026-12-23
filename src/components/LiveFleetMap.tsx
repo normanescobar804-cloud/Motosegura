@@ -1255,7 +1255,7 @@ export const LiveFleetMap: React.FC<LiveFleetMapProps> = ({
 
   return (
     <div
-      className={`w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100 relative ${className}`}
+      className={`w-full rounded-2xl overflow-hidden border-2 border-white bg-slate-100 relative shadow-xl shadow-slate-900/10 ring-1 ring-slate-200/80 ${className}`}
     >
       <GoogleMapView
         mapId="DEMO_MAP_ID"
@@ -1376,7 +1376,7 @@ export const LiveFleetMap: React.FC<LiveFleetMapProps> = ({
                 type="button"
                 onClick={handleToggleTricolor}
                 aria-pressed={tricolorVisible}
-                className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border shadow-sm text-xs font-semibold transition-colors cursor-pointer backdrop-blur-xs ${
+                className={`inline-flex min-h-10 items-center gap-2 px-3 py-2 rounded-xl border shadow-md text-xs sm:text-sm font-bold transition-colors cursor-pointer backdrop-blur-xs ${
                   isDarkMap
                     ? tricolorVisible
                       ? 'bg-slate-900/95 border-sky-500/70 text-white hover:bg-slate-800'
@@ -1403,7 +1403,7 @@ export const LiveFleetMap: React.FC<LiveFleetMapProps> = ({
                 type="button"
                 onClick={handleToggleTraffic}
                 aria-pressed={trafficVisible}
-                className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border shadow-sm text-xs font-semibold transition-colors cursor-pointer backdrop-blur-xs ${
+                className={`inline-flex min-h-10 items-center gap-2 px-3 py-2 rounded-xl border shadow-md text-xs sm:text-sm font-bold transition-colors cursor-pointer backdrop-blur-xs ${
                   isDarkMap
                     ? trafficVisible
                       ? 'bg-slate-900/95 border-emerald-500/60 text-white hover:bg-slate-800'
@@ -1430,7 +1430,7 @@ export const LiveFleetMap: React.FC<LiveFleetMapProps> = ({
                 type="button"
                 onClick={handleToggleCoverage}
                 aria-pressed={coverageVisible}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border shadow-sm text-xs font-semibold transition-colors cursor-pointer backdrop-blur-xs ${
+                className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-2 rounded-xl border shadow-md text-xs sm:text-sm font-bold transition-colors cursor-pointer backdrop-blur-xs ${
                   isDarkMap
                     ? coverageVisible
                       ? highlightOutOfCoverage
