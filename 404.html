@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MotoSegura — Plataforma Inteligente de Mandados</title>
+    <meta name="description" content="MotoSegura conecta clientes y conductores para servicios de mandados, entregas urbanas y seguimiento de viajes con control financiero transparente." />
+    <meta name="theme-color" content="#131B2E" />
+    <script>
+      // Recuperación única de una PWA antigua que pueda estar sirviendo archivos obsoletos.
+      (function () {
+        try {
+          if (!('serviceWorker' in navigator) || sessionStorage.getItem('motosegura_sw_recovered') === '1') return;
+          var prefix = new URL('/Motosegura/', location.origin).href;
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            var mine = regs.filter(function (reg) { return reg.scope.indexOf(prefix) === 0; });
+            if (!mine.length) return;
+            sessionStorage.setItem('motosegura_sw_recovered', '1');
+            return Promise.all(mine.map(function (reg) { return reg.unregister(); })).then(function () {
+              if (!('caches' in window)) return;
+              return caches.keys().then(function (keys) {
+                return Promise.all(keys.filter(function (key) { return key.toLowerCase().indexOf('motosegura') !== -1; }).map(function (key) { return caches.delete(key); }));
+              });
+            }).then(function () { location.reload(); });
+          }).catch(function () {});
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>html,body{color:#fff;background:#101827;min-height:100%;margin:0;font-family:system-ui,sans-serif}</style>
+    <script type="module" crossorigin src="/Motosegura/assets/index-Dwyr0UsI.js"></script>
+    <link rel="modulepreload" crossorigin href="/Motosegura/assets/array-utils-flat-BL8Cekj1.js">
+    <link rel="modulepreload" crossorigin href="/Motosegura/assets/get-attribute-from-layouts-Dd2gixpo.js">
+    <link rel="modulepreload" crossorigin href="/Motosegura/assets/expression-DXRI9jg6.js">
+    <link rel="stylesheet" crossorigin href="/Motosegura/assets/index-CmX63TgD.css">
+  <link rel="manifest" href="/Motosegura/manifest.webmanifest"></head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        var shown = false;
+        function report(message) {
+          if (shown || !root) return;
+          shown = true;
+          var safe = String(message || 'No se recibió respuesta del programa').replace(/[&<>"]/g, function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});
+          root.innerHTML = '<div id="boot-fallback"><div class="panel"><h1>MotoSegura no pudo iniciar</h1><p>El navegador no logró cargar el programa principal.</p><p>Detalle: <small>' + safe + '</small></p><button onclick="location.reload()">Intentar de nuevo</button></div></div>';
+        }
+        window.addEventListener('error', function(e){ if (e && (e.filename || e.message)) report(e.message || e.filename); }, true);
+        window.addEventListener('unhandledrejection', function(e){ report(e.reason && (e.reason.message || e.reason) || 'Error al iniciar módulos'); });
+        setTimeout(function(){ if (root && (!root.firstElementChild || root.firstElementChild.id === 'boot-fallback')) report('El módulo principal no respondió en 12 segundos.'); }, 20000);
+      })();
+    </script>
+  </body>
+</html>
