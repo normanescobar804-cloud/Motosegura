@@ -868,6 +868,7 @@ export const DriverVerificationGate: React.FC<DriverVerificationGateProps> = ({
             </button>
           </div>
         </form>
+        </div>
       </div>
     </div>
   );
