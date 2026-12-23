@@ -31,22 +31,10 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       html,body{min-height:100%;margin:0;background:#101827;color:#fff;font-family:system-ui,sans-serif}
-      #boot-fallback{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;text-align:center}
-      #boot-fallback .panel{max-width:420px;border:1px solid #334155;border-radius:20px;padding:24px;background:#172235}
-      #boot-fallback h1{color:#fb923c;font-size:25px;margin:0 0 12px}
-      #boot-fallback p{line-height:1.55;color:#e2e8f0}
-      #boot-fallback small{color:#94a3b8;overflow-wrap:anywhere}
-      #boot-fallback button{background:#ea580c;color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:16px}
     </style>
   </head>
   <body>
-    <div id="root">
-      <div id="boot-fallback"><div class="panel">
-        <h1>MotoSegura</h1>
-        <p>Iniciando la aplicación…</p>
-        <small>Si esta pantalla no cambia, estamos comprobando el arranque.</small>
-      </div></div>
-    </div>
+    <div id="root"></div>
     <script>
       (function () {
         var root = document.getElementById('root');
