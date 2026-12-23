@@ -51,7 +51,7 @@ import {
   Wallet,
 } from '../types';
 import { LiveFleetMap } from './LiveFleetMap';
-import { MotoUnitIdentity, UserAvatar } from './MotoBrandMark';
+import { MOTO_UNIT_PHOTO, MotoUnitIdentity, UserAvatar } from './MotoBrandMark';
 import { ChatTarget } from './ChatDrawer';
 import { DriverProgressionPanel } from './DriverProgressionPanel';
 import { FrequentRoutesSection } from './FrequentRoutesSection';
@@ -695,6 +695,16 @@ export const RiderConsole: React.FC<RiderConsoleProps> = ({
             <div className="rounded-xl border border-white/10 bg-white/[0.07] p-3">
               <p className="text-[11px] text-slate-300">Viajes activos</p>
               <p className="mt-1 text-lg sm:text-xl font-extrabold tabular-nums">{myActiveStops.length}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-950/45 p-3 sm:p-4">
+            <div className="flex h-24 w-32 sm:h-28 sm:w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
+              <img src={MOTO_UNIT_PHOTO} alt="Motocicleta oficial MotoSegura" className="h-full w-full object-contain" />
+            </div>
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-300">Tu movilidad, más segura</p>
+              <p className="mt-1 text-base sm:text-lg font-extrabold text-white">Cada ruta bajo control</p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">GPS, solicitudes y ganancias desde tu consola MotoSegura.</p>
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -1539,7 +1549,7 @@ export const RiderConsole: React.FC<RiderConsoleProps> = ({
               zoom={mapZoom}
               focusTrigger={focusTrigger}
               currency={tariffs.currency}
-              className="h-[280px] sm:h-[380px] lg:h-[460px]"
+              className="h-[360px] sm:h-[460px] lg:h-[560px]"
             />
           </div>
         </div>
